@@ -1,0 +1,226 @@
+// Athena × Ambi — Prisma schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String?
+  avatar    String?
+  role      Role     @default(OWNER)
+  createdAt DateTime @default(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  organizationId String
+
+  messages Message[]
+}
+
+model Organization {
+  id                 String   @id @default(cuid())
+  name               String
+  plan               Plan     @default(FREE)
+  messagesUsed       Int      @default(0)
+  messagesLimit      Int      @default(100)
+  billingPeriodStart DateTime @default(now())
+  billingPeriodEnd   DateTime
+
+  users          User[]
+  channels       Channel[]
+  knowledgeBases KnowledgeBase[]
+  tables         SpreadSheet[]
+  integrations   Integration[]
+  broadcasts     Broadcast[]
+  dialogs        Dialog[]
+  contentItems   ContentGeneration[]
+}
+
+model Channel {
+  id     String      @id @default(cuid())
+  type   ChannelType
+  name   String
+  active Boolean     @default(true)
+  config Json
+
+  agentName       String?
+  systemPrompt    String? @db.Text
+  knowledgeBaseId String?
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  dialogs    Dialog[]
+  broadcasts Broadcast[]
+}
+
+model Dialog {
+  id            String       @id @default(cuid())
+  contactName   String?
+  contactPhone  String?
+  contactEmail  String?
+  status        DialogStatus @default(ACTIVE)
+  taskCompleted Boolean      @default(false)
+  aiPaused      Boolean      @default(false)
+  lastMessageAt DateTime?
+  createdAt     DateTime     @default(now())
+
+  channelId      String
+  channel        Channel @relation(fields: [channelId], references: [id])
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  messages Message[]
+}
+
+model Message {
+  id        String      @id @default(cuid())
+  content   String      @db.Text
+  role      MessageRole
+  createdAt DateTime    @default(now())
+
+  dialogId String
+  dialog   Dialog @relation(fields: [dialogId], references: [id])
+
+  operatorId String?
+  operator   User?   @relation(fields: [operatorId], references: [id])
+}
+
+model KnowledgeBase {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  documents Document[]
+}
+
+model Document {
+  id      String  @id @default(cuid())
+  name    String
+  type    String
+  url     String
+  content String? @db.Text
+  chunks  Json?
+
+  knowledgeBaseId String
+  knowledgeBase   KnowledgeBase @relation(fields: [knowledgeBaseId], references: [id])
+}
+
+model SpreadSheet {
+  id           String    @id @default(cuid())
+  name         String
+  type         String
+  url          String?
+  active       Boolean   @default(true)
+  data         Json?
+  lastSyncedAt DateTime?
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+model Integration {
+  id     String          @id @default(cuid())
+  type   IntegrationType
+  active Boolean         @default(true)
+  config Json
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+model Broadcast {
+  id          String  @id @default(cuid())
+  active      Boolean @default(true)
+  message     String? @db.Text
+  aiGenerated Boolean @default(false)
+
+  delayFromDays    Int @default(0)
+  delayFromHours   Int @default(1)
+  delayFromMinutes Int @default(0)
+  delayToDays      Int @default(0)
+  delayToHours     Int @default(0)
+  delayToMinutes   Int @default(0)
+
+  allowedTimeEnabled Boolean @default(false)
+  allowedTimeFrom    String?
+  allowedTimeTo      String?
+
+  channelId String?
+  channel   Channel? @relation(fields: [channelId], references: [id])
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+model ContentGeneration {
+  id        String   @id @default(cuid())
+  type      String
+  prompt    String   @db.Text
+  result    String?
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  OPERATOR
+  VIEWER
+}
+
+enum Plan {
+  FREE
+  START
+  BUSINESS
+  ENTERPRISE
+}
+
+enum ChannelType {
+  TELEGRAM
+  WHATSAPP
+  INSTAGRAM
+  FACEBOOK
+  VK
+  WIDGET
+  BITRIX24
+  AMOCRM
+  HUBSPOT
+  API
+  AVITO
+  MAX
+  OTHER
+}
+
+enum DialogStatus {
+  ACTIVE
+  CLOSED
+  ARCHIVED
+}
+
+enum MessageRole {
+  USER
+  AI
+  OPERATOR
+}
+
+enum IntegrationType {
+  AMOCRM
+  GETCOURSE
+  BITRIX24
+  HUBSPOT
+  YCLIENTS
+}

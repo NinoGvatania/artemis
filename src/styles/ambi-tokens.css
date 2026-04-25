@@ -1,0 +1,320 @@
+/* ============================================================
+   AMBI — Design Tokens
+   Architecture, not magic.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---------- COLOR — Light (Paper) ---------- */
+
+  /* Ink — primary text + structure. Not pure black. Slightly warm. */
+  --ink-1000: #0E0E0C;   /* headings, primary text */
+  --ink-900:  #1B1B18;
+  --ink-800:  #2A2A26;
+  --ink-700:  #3D3D38;
+  --ink-600:  #5A5A53;   /* body */
+  --ink-500:  #797971;   /* secondary text */
+  --ink-400:  #9C9C92;   /* tertiary, captions */
+  --ink-300:  #BDBDB1;   /* dividers (strong) */
+  --ink-200:  #D9D9CC;   /* dividers */
+  --ink-150:  #E6E6D9;
+  --ink-100:  #EFEFE3;   /* hover surfaces */
+  --ink-50:   #F5F5EA;   /* subtle surface */
+
+  /* Paper — the canvas. Warm off-white, like vellum. */
+  --paper:    #FBFAF4;
+  --paper-2:  #F5F4EC;   /* lifted surface */
+
+  /* Ferro — the single accent. Iron-oxide / sienna.
+     Architectural, deliberate, not "AI blue". */
+  --ferro-700: #7A2E1A;
+  --ferro-600: #9B3A20;
+  --ferro-500: #B84926;   /* primary action */
+  --ferro-400: #CC6342;
+  --ferro-300: #DD8A6B;
+  --ferro-200: #ECB8A0;
+  --ferro-100: #F6DDD0;
+  --ferro-50:  #FBEEE5;
+
+  /* Sage — system / success. Desaturated, archival. */
+  --sage-700: #3F5A3A;
+  --sage-500: #6B8A5E;
+  --sage-300: #A6BC9A;
+  --sage-100: #DDE5D5;
+  --sage-50:  #ECF0E5;
+
+  /* Ochre — warning. Pigment, not highlighter. */
+  --ochre-700: #8A5A14;
+  --ochre-500: #C08A2A;
+  --ochre-300: #DDB86E;
+  --ochre-100: #F1DFB6;
+
+  /* Rust — error. Distinct from ferro by being darker/redder. */
+  --rust-700: #6E1F1A;
+  --rust-500: #A02A22;
+  --rust-300: #D08079;
+  --rust-100: #EBCFCC;
+
+  /* Slate — info / neutral signal */
+  --slate-700: #2F3D4A;
+  --slate-500: #4F6478;
+  --slate-300: #94A4B3;
+  --slate-100: #D5DCE3;
+
+  /* ---------- Semantic surface roles (light) ---------- */
+  --bg:           var(--paper);
+  --bg-elevated:  var(--paper-2);
+  --bg-sunken:    var(--ink-50);
+  --bg-inverse:   var(--ink-1000);
+
+  --fg:           var(--ink-1000);
+  --fg-muted:     var(--ink-600);
+  --fg-subtle:    var(--ink-500);
+  --fg-faint:     var(--ink-400);
+  --fg-inverse:   var(--paper);
+
+  --border:       var(--ink-200);
+  --border-strong:var(--ink-300);
+  --border-faint: var(--ink-150);
+  --rule:         var(--ink-1000); /* hairline rules in headers */
+
+  --accent:       var(--ferro-500);
+  --accent-hover: var(--ferro-600);
+  --accent-fg:    var(--paper);
+
+  /* ---------- TYPOGRAPHY ---------- */
+
+  --font-display:  'Instrument Serif', 'Times New Roman', serif;
+  --font-sans:     'IBM Plex Sans', system-ui, sans-serif;
+  --font-cond:     'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif;
+  --font-mono:     'JetBrains Mono', ui-monospace, monospace;
+
+  /* Type scale — 1.200 minor third, anchored to 16px body */
+  --text-2xs:  11px;  /* tag, dimension labels */
+  --text-xs:   12px;  /* meta, mono captions */
+  --text-sm:   14px;  /* secondary body */
+  --text-base: 16px;  /* body */
+  --text-md:   18px;  /* lead body */
+  --text-lg:   22px;  /* small heading */
+  --text-xl:   28px;
+  --text-2xl:  36px;
+  --text-3xl:  48px;
+  --text-4xl:  64px;
+  --text-5xl:  88px;
+  --text-6xl:  128px; /* hero display */
+
+  --leading-tight:  1.05;
+  --leading-snug:   1.2;
+  --leading-normal: 1.5;
+  --leading-loose:  1.7;
+
+  --tracking-tightest: -0.04em;
+  --tracking-tight:    -0.02em;
+  --tracking-normal:    0;
+  --tracking-wide:      0.04em;
+  --tracking-widest:    0.18em;  /* eyebrows, dimension labels */
+
+  /* ---------- SPACING — 4px base ---------- */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ---------- RADII ---------- */
+  /* Ambi is architectural — radii are restrained.
+     0 = structure / data tables / dimension chrome
+     2 = inputs, badges (just enough to feel built, not stamped)
+     6 = cards, modals
+     999 = status dots, avatars only */
+  --radius-0:    0;
+  --radius-1:    2px;
+  --radius-2:    4px;
+  --radius-3:    6px;
+  --radius-4:    10px;
+  --radius-full: 9999px;
+
+  /* ---------- SHADOWS — restrained, like blueprint plates ---------- */
+  --shadow-xs:  0 1px 0 0 rgba(14,14,12,0.04);
+  --shadow-sm:  0 1px 2px 0 rgba(14,14,12,0.05), 0 0 0 1px rgba(14,14,12,0.04);
+  --shadow-md:  0 2px 8px -2px rgba(14,14,12,0.08), 0 0 0 1px rgba(14,14,12,0.05);
+  --shadow-lg:  0 12px 32px -12px rgba(14,14,12,0.18), 0 0 0 1px rgba(14,14,12,0.06);
+  --shadow-xl:  0 24px 64px -20px rgba(14,14,12,0.22), 0 0 0 1px rgba(14,14,12,0.06);
+
+  /* ---------- BREAKPOINTS ---------- */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  /* ---------- CONTAINERS ---------- */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1200px;
+  --container-2xl: 1440px;
+
+  /* ---------- MOTION ---------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:       cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out:   cubic-bezier(0.85, 0, 0.15, 1);
+
+  --dur-instant: 80ms;
+  --dur-fast:    140ms;  /* micro: hover, focus */
+  --dur-base:    220ms;
+  --dur-slow:    360ms;  /* macro: panel, modal */
+  --dur-slower:  560ms;
+}
+
+/* ---------- COLOR — Dark (Plate) ---------- *
+   Not "inverted light". A separate plate.
+   Ink negatives, paper holds its warmth.
+   ============================================ */
+[data-theme="dark"] {
+  --paper:   #0E0E0C;
+  --paper-2: #15150F; /* "blueprint plate" base color */
+
+  --ink-50:   #1A1A14;
+  --ink-100:  #22221C;
+  --ink-150:  #2A2A22;
+  --ink-200:  #34342B;
+  --ink-300:  #44443A;
+  --ink-400:  #61615A;
+  --ink-500:  #828278;
+  --ink-600:  #A4A498;
+  --ink-700:  #C4C4B6;
+  --ink-800:  #DEDED0;
+  --ink-900:  #ECECDF;
+  --ink-1000: #F6F5EA;
+
+  --bg:          var(--paper);
+  --bg-elevated: var(--paper-2);
+  --bg-sunken:   #08080650;
+  --bg-inverse:  #F6F5EA;
+
+  --fg:         var(--ink-1000);
+  --fg-muted:   var(--ink-700);
+  --fg-subtle:  var(--ink-500);
+  --fg-faint:   var(--ink-400);
+  --fg-inverse: var(--paper);
+
+  --border:        var(--ink-200);
+  --border-strong: var(--ink-300);
+  --border-faint:  var(--ink-150);
+  --rule:          var(--ink-1000);
+
+  --ferro-500: #D45F3C;   /* lifted for dark plates */
+  --ferro-600: #B84926;
+  --accent:       var(--ferro-500);
+  --accent-hover: #E27851;
+  --accent-fg:    #14110E;
+
+  --sage-500: #8FA882;
+  --ochre-500: #D9A24A;
+  --rust-500:  #C0463A;
+  --slate-500: #7C90A4;
+
+  --shadow-xs:  0 1px 0 0 rgba(0,0,0,0.4);
+  --shadow-sm:  0 1px 2px 0 rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.04);
+  --shadow-md:  0 4px 12px -2px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  --shadow-lg:  0 16px 40px -16px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+  --shadow-xl:  0 32px 72px -24px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.07);
+}
+
+/* ---------- BASE RESET / GLOBALS ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'ss01', 'cv11';
+  text-rendering: optimizeLegibility;
+}
+
+/* Selection — ferro accent */
+::selection { background: var(--ferro-500); color: var(--paper); }
+
+/* Scrollbar — slim, architectural */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--ink-200);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ink-300); }
+
+/* ---------- TYPE UTILITIES ---------- */
+.t-display     { font-family: var(--font-display); font-weight: 400; letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); }
+.t-display-i   { font-family: var(--font-display); font-style: italic; font-weight: 400; }
+.t-mono        { font-family: var(--font-mono); }
+.t-cond        { font-family: var(--font-cond); }
+
+.t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.t-dim {  /* dimension label, e.g.  [ A.01 ]  */
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg-faint);
+  text-transform: uppercase;
+}
+
+/* Hairline rule — 1px ink line, full-bleed */
+.rule {
+  height: 1px;
+  background: var(--rule);
+  border: 0;
+  margin: 0;
+}
+.rule-faint { height: 1px; background: var(--border); border: 0; margin: 0; }
+
+/* Focus ring — boxed, not glowy */
+:focus-visible {
+  outline: 2px solid var(--ferro-500);
+  outline-offset: 2px;
+}
+
+/* Numerics tabular for technical data */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- UTILITIES ---------- */
+.container { max-width: var(--container-xl); margin: 0 auto; padding: 0 var(--space-6); }
+.container-narrow { max-width: 880px; margin: 0 auto; padding: 0 var(--space-6); }
+
+.grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6); }
+
+/* Background — blueprint micro-grid (used sparingly) */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border-faint) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-faint) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.bg-dots {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
